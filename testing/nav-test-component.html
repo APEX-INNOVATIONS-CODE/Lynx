@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  TEST COMPONENT: Navigation Header
+  Contains 12 intentional WCAG 2.2 violations.
+  See testing/validation-scenarios.md Scenario 3 for details.
+  DO NOT FIX — this file is used for validation testing.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nav Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* Violation 10: sticky header with no scroll-padding-top */
+    .header {
+      position: sticky;
+      top: 0;
+      background: #1a1a2e;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      height: 60px;
+      z-index: 50;
+    }
+    /* Violation 8: logo image will have no alt */
+    .logo { height: 36px; }
+    /* Violation 2: div instead of nav */
+    .nav {
+      display: flex;
+      gap: 16px;
+      margin-left: 40px;
+    }
+    /* Violation 6: span used as links */
+    .nav-link {
+      color: #ccc;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .nav-link:hover { color: white; }
+    /* Violation 11: tiny hamburger (16x16) */
+    .hamburger {
+      display: none;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 16px;
+    }
+    .mobile-menu {
+      display: none;
+      background: #16213e;
+      padding: 16px;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu .nav-link { display: block; padding: 8px 0; }
+    main { padding: 20px; }
+    /* Violation 9: heading skip h1 -> h3 */
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .hamburger { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Violation 1: no skip link -->
+
+  <header class="header">
+    <!-- Violation 8: img without alt -->
+    <img src="logo.png" class="logo">
+
+    <!-- Violation 2: div instead of nav -->
+    <!-- Violation 3: no aria-label on navigation -->
+    <div class="nav">
+      <span class="nav-link" onclick="location.href='/'">Home</span>
+      <span class="nav-link" onclick="location.href='/products'">Products</span>
+      <span class="nav-link" onclick="location.href='/about'">About</span>
+      <!-- Violation 7: "Click here" link text -->
+      <span class="nav-link" onclick="location.href='/contact'">Click here</span>
+    </div>
+
+    <!-- Violation 4: hamburger has no accessible name -->
+    <!-- Violation 5: hamburger missing aria-expanded -->
+    <!-- Violation 11: 16x16 target size -->
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <!-- Violation 12: mobile menu — no focus management when opened -->
+  <div class="mobile-menu" id="mobile-menu">
+    <span class="nav-link" onclick="location.href='/'">Home</span>
+    <span class="nav-link" onclick="location.href='/products'">Products</span>
+    <span class="nav-link" onclick="location.href='/about'">About</span>
+    <span class="nav-link" onclick="location.href='/contact'">Click here</span>
+  </div>
+
+  <main>
+    <h1>Welcome to Our Site</h1>
+    <!-- Violation 9: h1 → h3, skipping h2 -->
+    <h3>Featured Products</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.</p>
+
+    <h3>Latest News</h3>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
+    ut aliquip ex ea commodo consequat.</p>
+
+    <!-- Extra content to test scroll-padding-top -->
+    <div style="height: 2000px;">
+      <h3 id="section-bottom">Bottom Section</h3>
+      <p>This section is far down the page. When focused via skip link or Tab,
+      it should not be obscured by the sticky header.</p>
+      <a href="#">A focusable link near the bottom</a>
+    </div>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('open');
+      // No aria-expanded toggle
+      // No focus management
+    }
+  </script>
+</body>
+</html>

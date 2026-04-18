@@ -1,0 +1,43 @@
+{
+  "name": "@a11y-tools/cli",
+  "version": "0.1.0",
+  "description": "CLI tools for WCAG 2.2 accessibility auditing, fixing, and reporting",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "a11y-prescan": "./dist/bin/a11y-prescan.js",
+    "a11y-scan": "./dist/bin/a11y-scan.js",
+    "a11y-contrast": "./dist/bin/a11y-contrast.js",
+    "a11y-html-audit": "./dist/bin/a11y-html-audit.js",
+    "a11y-aria-validate": "./dist/bin/a11y-aria-validate.js",
+    "a11y-heading-check": "./dist/bin/a11y-heading-check.js",
+    "a11y-report": "./dist/bin/a11y-report.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prescan": "node dist/bin/a11y-prescan.js",
+    "scan": "node dist/bin/a11y-scan.js",
+    "contrast": "node dist/bin/a11y-contrast.js",
+    "html-audit": "node dist/bin/a11y-html-audit.js",
+    "aria-validate": "node dist/bin/a11y-aria-validate.js",
+    "heading-check": "node dist/bin/a11y-heading-check.js",
+    "report": "node dist/bin/a11y-report.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.0",
+    "htmlparser2": "^9.1.0",
+    "playwright": "^1.49.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.2"
+  }
+}

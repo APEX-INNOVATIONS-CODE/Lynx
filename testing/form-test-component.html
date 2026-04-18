@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  TEST COMPONENT: Registration Form
+  Contains 12 intentional WCAG 2.2 violations.
+  See testing/validation-scenarios.md Scenario 1 for details.
+  DO NOT FIX — this file is used for validation testing.
+-->
+<html>
+<!-- Violation 1: missing lang attribute -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Violation 10: no <title> -->
+  <style>
+    /* Violation 6: outline removed globally */
+    *:focus { outline: none; }
+
+    body { font-family: sans-serif; max-width: 400px; margin: 40px auto; }
+    .form-group { margin-bottom: 16px; }
+    input {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    /* Violation 9: low contrast text */
+    .hint { color: #999; font-size: 12px; }
+    /* Violation 7: error only in red color */
+    .error { color: red; font-size: 12px; display: none; }
+    input.invalid { border-color: red; }
+    .submit-btn {
+      background: #0066cc;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Create Account</h1>
+
+  <form id="reg-form" novalidate>
+    <!-- Violation 2: no <label> elements -->
+    <!-- Violation 3: placeholder as label -->
+    <!-- Violation 4: no autocomplete -->
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Full Name">
+      <!-- Violation 8: error not linked to field -->
+      <span class="error" id="name-error">Name is required</span>
+    </div>
+
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Email Address">
+      <span class="error" id="email-error">Enter a valid email</span>
+    </div>
+
+    <div class="form-group">
+      <!-- Violation 11: paste blocked on password -->
+      <input type="password" id="password" placeholder="Password"
+             onpaste="return false">
+      <span class="hint">At least 8 characters</span>
+      <span class="error" id="password-error">Password too short</span>
+    </div>
+
+    <div class="form-group">
+      <input type="password" id="confirm" placeholder="Confirm Password"
+             onpaste="return false">
+      <span class="error" id="confirm-error">Passwords don't match</span>
+    </div>
+
+    <!-- Violation 5: div instead of button -->
+    <!-- Violation 12: tabindex="5" -->
+    <div class="submit-btn" tabindex="5" onclick="submitForm()">
+      Create Account
+    </div>
+  </form>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const confirm = document.getElementById('confirm');
+      let valid = true;
+
+      // Simple validation — errors shown but not linked to fields
+      if (!name.value.trim()) {
+        name.classList.add('invalid');
+        document.getElementById('name-error').style.display = 'block';
+        valid = false;
+      }
+
+      if (!email.value.includes('@')) {
+        email.classList.add('invalid');
+        document.getElementById('email-error').style.display = 'block';
+        valid = false;
+      }
+
+      if (password.value.length < 8) {
+        password.classList.add('invalid');
+        document.getElementById('password-error').style.display = 'block';
+        valid = false;
+      }
+
+      if (password.value !== confirm.value) {
+        confirm.classList.add('invalid');
+        document.getElementById('confirm-error').style.display = 'block';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Account created!');
+      }
+      // Note: focus is NOT moved to first error field (violation)
+    }
+  </script>
+</body>
+</html>
