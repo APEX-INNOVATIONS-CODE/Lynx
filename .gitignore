@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+tools/node_modules/
+
+# Build output
+tools/dist/
+tools/build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test coverage
+coverage/

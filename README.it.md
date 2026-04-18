@@ -41,7 +41,7 @@ Gli agenti AI generano codice che sembra accessibile ma fallisce gli audit reali
 
 ```bash
 # 1. Clona
-git clone https://github.com/APEX-INNOVATIONS-CODE/Lynx.git
+git clone https://github.com/APEX-INNOVATIONS-CODE/lynx-accessibility.git
 cd Fabbrica-accessibility
 
 # 2. Installa i tool CLI
@@ -56,7 +56,7 @@ Fatto. L'agente ora carica le skill progressivamente da `AGENTS.md` — nessuna 
 Per integrazione come submodule in un progetto esistente:
 
 ```bash
-git submodule add https://github.com/APEX-INNOVATIONS-CODE/Lynx.git .a11y
+git submodule add https://github.com/APEX-INNOVATIONS-CODE/lynx-accessibility.git .a11y
 ```
 
 ---
@@ -239,7 +239,7 @@ Tutto il contenuto normativo derivato da fonti primarie W3C:
 
 ## Supporto e Maintainer
 
-- **Issue:** [GitHub Issues](https://github.com/APEX-INNOVATIONS-CODE/Lynx/issues) — usa i template forniti
+- **Issue:** [GitHub Issues](https://github.com/APEX-INNOVATIONS-CODE/lynx-accessibility/issues) — usa i template forniti
 - **Maintainer:** [APEX](https://github.com/APEX-INNOVATIONS-CODE)
 - **Licenza:** [MIT](LICENSE)
 
